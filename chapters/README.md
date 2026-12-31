@@ -11,4 +11,4 @@
 1. Theorem · 定理
 2. Proof · 证明
 3. References, if needed · 必要引用
-4. Author’s Remarks (optional) · 作者手记（可选）
+4. Author’s Note · 作者附记
