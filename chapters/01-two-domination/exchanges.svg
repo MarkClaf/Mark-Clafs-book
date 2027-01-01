@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="214" viewBox="0 0 780 214" role="img" aria-labelledby="diagram">
+  <title id="diagram">uv, wz  ·  uv, uw, vw</title>
+  <rect width="780" height="214" fill="#fff"/>
+  <g stroke="#526e70" stroke-width="2" stroke-linejoin="round" fill="none">
+    <path d="M54 108 122 48 190 108 122 168Z M190 108 258 48 326 108 258 168Z"/>
+    <path d="M584 38 448 170 720 170Z M584 38V123L448 170 M584 123 720 170"/>
+  </g>
+  <g fill="#fff" stroke="#075b57" stroke-width="3">
+    <circle cx="54" cy="108" r="7"/><circle cx="190" cy="108" r="7"/><circle cx="326" cy="108" r="7"/>
+    <circle cx="584" cy="38" r="7"/><circle cx="448" cy="170" r="7"/><circle cx="720" cy="170" r="7"/>
+  </g>
+  <g fill="#182d35">
+    <circle cx="122" cy="48" r="8"/><circle cx="122" cy="168" r="8"/><circle cx="258" cy="48" r="8"/><circle cx="258" cy="168" r="8"/>
+    <circle cx="584" cy="123" r="8"/><circle cx="516" cy="104" r="8"/><circle cx="652" cy="104" r="8"/><circle cx="584" cy="170" r="8"/>
+  </g>
+  <g font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="23" text-anchor="middle" fill="#182d35">
+    <text x="32" y="114">c</text><text x="190" y="88">b</text><text x="348" y="114">d</text>
+    <text x="122" y="28">u</text><text x="122" y="198">v</text><text x="258" y="28">w</text><text x="258" y="198">z</text>
+    <text x="584" y="21">u</text><text x="425" y="176">v</text><text x="743" y="176">w</text><text x="606" y="121">b</text>
+    <text x="482" y="89">c<tspan dy="5" font-size="16">uv</tspan></text>
+    <text x="687" y="89">c<tspan dy="5" font-size="16">uw</tspan></text>
+    <text x="584" y="198">c<tspan dy="5" font-size="16">vw</tspan></text>
+  </g>
+</svg>

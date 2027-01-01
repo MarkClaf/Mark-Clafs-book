@@ -1,14 +1,10 @@
-# Contents · 目录
+[Mark Claf's Book](../README.md) · [简体中文](README.zh-CN.md)
 
-[English](../README.md) · [简体中文](../README.zh-CN.md)
+# Contents
 
-*No entries yet.*
+## [Chapter 1 · Two-Domination and the Half Bound](01-two-domination/en/README.md)
 
-*暂未收录。*
+1. [Five Neighbors and a Die](01-two-domination/en/five-neighbors-and-a-die.md) · Probabilistic proof
+2. [Two Edges](01-two-domination/en/two-edges.md) · Combinatorial proof
 
-## Chapter format · 章节结构
-
-1. Theorem · 定理
-2. Proof · 证明
-3. References, if needed · 必要引用
-4. Author’s Note · 作者附记
+[Chapter sources and figure](01-two-domination/en/latex/README.md)

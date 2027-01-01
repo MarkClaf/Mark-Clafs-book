@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+% UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{fix-cm}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage[no-math]{fontspec}
+\usepackage[unicode,hidelinks]{hyperref}
+\definecolor{ink}{HTML}{151C21}
+\definecolor{pine}{HTML}{155A56}
+\definecolor{grey}{HTML}{48595E}
+\definecolor{rulegrey}{HTML}{A7BCB7}
+\newfontfamily\latin{Latin Modern Roman}
+\newfontfamily\sans{Latin Modern Sans}
+\newfontfamily\caps[LetterSpace=8]{Latin Modern Roman}
+\newcommand{\authorname}{{\latin Mark Claf}}
+\newcommand{\twos}{\gamma_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ex}{\mathbb{E}}
+\newcommand{\V}{V(G)}
+\newcommand{\qeds}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill{\color{pine}$\square$}\par}
+\newcommand{\ls}{\nobreak\hspace{.45em}}
+\newcommand{\lab}[1]{{\bfseries\color{pine}#1}\ls}
+\newcommand{\topic}[1]{\par\addvspace{10pt}\noindent {\color{pine}\headingface\fontsize{14.1}{18}\selectfont #1}\par\nopagebreak\vspace{2.5pt}\noindent\ignorespaces}
+\newcommand{\loc}[1]{\par\addvspace{6pt}\noindent\lab{#1}\ignorespaces}
+\newcommand{\fancyhead}[2]{\vbox{\hbox to \textwidth{\color{grey}\fontsize{9}{11}\selectfont #1\hfil #2}\vskip4pt{\color{rulegrey}\hrule height.5pt}}}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\fancyhead{\shorttitle}{\authorname}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil{\latin\small\color{grey}\thepage}\hfil}\let\@evenfoot\@oddfoot}
+\def\ps@first{\ps@paper\def\@oddhead{\fancyhead{\prelabel}{\pubdate}}\let\@evenhead\@oddhead}
+\makeatother
+\newcommand{\titleblock}{%
+  \pagestyle{paper}\thispagestyle{first}\color{ink}\normalbody
+  \begingroup\centering
+  {\titleface\fontsize{24}{30}\selectfont\papertitle\par}\vspace{3pt}
+  {\latin\fontsize{13}{16}\selectfont Mark Claf\par}\endgroup
+  \vspace{10pt}}
+\newcommand{\absblock}[1]{{\leftskip=1.25em\rightskip=1.25em\noindent\abstractfont\lab{\abslabel}#1\par}\vspace{6pt}}
+\newcommand{\disclose}[1]{\par\vfill\vspace{5pt}\noindent
+{\color{rulegrey}\rule{29mm}{.5pt}}\par\nobreak\vspace{-2pt}
+{\noindent\color{grey}\notefont #1\par}}
+\newcommand{\rhythm}{%
+\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}
+\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}\setlength{\parskip}{2.5pt plus .5pt minus .5pt}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=7000\widowpenalty=7000
+\hyphenpenalty=1800
+\hfuzz=.25pt
+\pdfstringdefDisableCommands{\def\authorname{Mark Claf}}
+\setmainfont{Latin Modern Roman}
+\newcommand{\prelabel}{{\caps PREPRINT}}
+\newcommand{\pubdate}{1 January 2027}
+\newcommand{\abslabel}{Abstract.}
+\newcommand{\headingface}{\bfseries}
+\newcommand{\titleface}{\normalfont}
+\newcommand{\normalbody}{\fontsize{10.8}{13.9}\selectfont\setlength{\parindent}{1.35em}\rhythm}
+\newcommand{\abstractfont}{\fontsize{10.25}{13.3}\selectfont}
+\newcommand{\notefont}{\fontsize{9.1}{11.6}\selectfont}
+\newcommand{\credits}{\disclose{AI tools assisted in developing and checking the proof and in preparing the manuscript.}}
+\newcommand{\papertitle}{Two Edges}
+\newcommand{\shorttitle}{\textit{Two Edges}}
+\hypersetup{pdftitle={Two Edges},pdfauthor={Mark Claf},pdfsubject={2-domination in graphs of minimum degree at least five},pdflang={en}}
+\begin{document}
+\titleblock
+\absblock{If the half bound for $2$-domination were asymptotically sharp at minimum degree five, a maximum cut in a sparsest such sequence would have at least $9/4$ edges per vertex in the limit. Reversing colors along paths and cycles leaves room for only two.}
+
+\noindent In a finite simple undirected graph $G$, a set \emph{$2$-dominates} if each vertex outside it has at least two neighbors in it. Write $\twos(G)$ for its minimum possible size.
+\loc{Theorem.}\emph{For some absolute $\eps>0$, every such graph of order $n>0$ satisfies}
+\[
+              \delta(G)\ge 5\quad\Longrightarrow\quad
+              \twos(G)\le \bigl(\tfrac12-\eps\bigr)n .
+\]
+\noindent\lab{Proof.}Color the two sides of a maximum cut. Neighbors of the other color are \emph{cross-neighbors}, those of the same color \emph{supports}. Each vertex has at least three cross-neighbors, or reversing its color would enlarge the cut. Thus either side $2$-dominates $G$.
+
+Suppose $\twos(G)/n\to 1/2$. Choose such a sequence with the least limiting value of $m/n$, where $m=|E(G)|$. Keeping the union of five edges chosen at each vertex gives $m\le 5n$ without decreasing $\twos$. We can thus take a convergent subsequence, then attain the infimum by a diagonal choice. Disjoint copies let us take $n\to\infty$.
+
+Call $o(n)$ vertices or edges \emph{few}. We claim that \emph{deleting few vertices removes few edges}. Otherwise, along a subsequence, some $S$ of size $o(n)$ meets $t\ge cn$ edges, $c>0$. Index copies of $G-S$ by five-bit strings. For a vertex short of degree five by $r$, join copies whose labels differ in just one of the first $r$ positions. The total deficit per copy is at most $t$. Each new edge fills two units, so we add at most $t/2$ edges per copy on average.
+
+Restrict a $2$-dominating set of the new graph $G'$ to any copy and restore $S$. This $2$-dominates $G$, since each vertex can replace its new neighbors by distinct neighbors in $S$. Hence
+\[
+ \frac{\twos(G')}{|V(G')|}\ge\frac{\twos(G)-|S|}{n-|S|},
+ \qquad
+ \frac{|E(G')|}{|V(G')|}\le\frac{m-t/2}{n-|S|}.
+\]
+The first ratio still tends to one half, but the second has a smaller subsequential limit, a contradiction. Thus a fixed-radius neighborhood of few vertices is still small.
+
+\topic{The balance of the two colors}
+Fix some vertices and call the others \emph{free}. In an \emph{admissible} coloring, with few exceptions, fixed vertices have at least two fixed cross-neighbors and free vertices at least three cross-neighbors. Balance needs only two cross-neighbors at almost every vertex. Adding the exceptions to either class gives a $2$-dominating set, so both classes have size $n/2+o(n)$.
+
+Almost every free vertex has at most one support, hence at least four cross-neighbors. Indeed, reverse a vertex with two supports. It now has two cross-neighbors, other free vertices lose at most one, and fixed vertices rely on each other.
+
+Almost every free vertex has at most two supported free cross-neighbors. Among three, two would be nonadjacent. Reverse both and the center. Each end sees the center and its old support across the cut. The center sees both ends, and other free vertices lose at most two cross-neighbors.
+
+For either move, avoid the radius-two neighborhood of the exceptions. If a positive fraction of centers worked, at least half would enlarge the same class. Choose a maximal set of these centers at mutual distance at least five. Their radius-four balls cover all candidates of that kind. Thus linearly many simultaneous moves would enlarge the same class by one each, contradicting balance.
+
+\newpage
+\topic{How many edges cross the cut?}
+In the original cut graph $H$, with no vertices fixed, all $n_4$ vertices of degree four have supports. Almost every vertex sees at most two of them in $H$. The exceptions meet few edges. Thus
+\[
+ 4n_4\le 2n+o(n),\qquad
+ 2e(H)\ge 5n-n_4-o(n),\qquad
+ e(H)\ge \tfrac94 n-o(n).
+\]
+
+\topic{Two edges per new vertex}
+Write $e_H(Z)$ for the number of edges of $H$ inside $Z$. Reverse the original colors on $Z$ and fix these vertices. Require an admissible coloring and $e_H(Z)\le 2|Z|$. The empty set qualifies. Allowing subsequences, maximize the limit of $|Z|/n$ by a diagonal choice.
+
+Put $R=\V\setminus Z$ and $F=H[R]$. If $R$ were small, we would have $e(H)\le 2n+o(n)$. Thus $R$ has positive density. Each original cut edge from $R$ to $Z$ now gives its free end a support. Almost every vertex in $R$ therefore has at most one such edge. Since it originally had at least four cross-neighbors, it has degree at least three in $F$.
+
+Let $T\subseteq R$ avoid these exceptions and induce a disjoint union of paths and cycles in $F$. There is at most one edge per vertex on average within $T$, and at most one back to $Z$. Hence
+\[
+ e_H(Z\cup T)-e_H(Z)
+   =\underbrace{e_F(T)}_{\le\,|T|}+
+    \underbrace{e_H(T,Z)}_{\le\,|T|}\le 2|T|.
+\]
+Reverse and fix $T$. Except at path ends, each new fixed vertex has two fixed cross-neighbors along its path or cycle. If there are few ends and almost all remaining free vertices keep three cross-neighbors, maximality forces $|T|=o(n)$.
+
+\topic{Cycles and paths in the remainder}
+Cycles of bounded length in $F$ cover few vertices. Otherwise order cycles by length, breaking ties by the number of unsupported vertices. Take the first type covering a positive fraction of the graph along some subsequence. Avoiding bounded neighborhoods of earlier types and local exceptions still leaves a positive fraction covered. Each surviving cycle is chordless.
+
+If an outside vertex $x$ meets the cycle twice, the shorter arc gives a shorter cycle unless the length is four, since $F$ is bipartite. On a four-cycle $x$ loses at most two cross-neighbors. If fewer than three remain, $x$ currently has four and hence a support. It shares two cross-neighbors with the two vertices of its color on the cycle. At most two of these three vertices are supported. Replacing an unsupported one by $x$ gives an earlier type, a contradiction.
+
+Take a maximal family of the surviving cycles at pairwise distance at least three in $F$. A bounded neighborhood of their union $T$ covers all candidates, so $T$ has positive density. Each outside vertex meets at most one cycle. We may therefore reverse and fix $T$, a contradiction.
+
+Let $L\to\infty$ so slowly that cycles of length at most $L+1$ cover few vertices. Avoid these and the exceptions. Take a maximal family of paths on $L$ vertices at mutual distance at least three in $F$. A chord or two contacts from outside would create a short cycle. Each remaining vertex thus loses at most one cross-neighbor. There are at most $2n/L$ ends, so we may reverse and fix the union $T$ of the paths. Hence $|T|=o(n)$.
+
+Delete the avoided vertices and the radius-two neighborhood of $T$. No path on $L$ vertices remains, and there is no shorter cycle. We have lost only $o(n)$ edges to obtain a forest. Thus
+\[
+              \tfrac32 |R|-o(n)\le e(F)\le |R|+o(n),
+\]
+\noindent contradicting the positive density of $R$.\qeds
+\credits
+\end{document}
