@@ -37,11 +37,11 @@ The first ratio still tends to one half, but the second has a smaller subsequent
 
 Fix some vertices and call the others *free*. In an *admissible* coloring, with few exceptions, fixed vertices have at least two fixed cross-neighbors and free vertices at least three cross-neighbors. Balance needs only two cross-neighbors at almost every vertex. Adding the exceptions to either class gives a $`2`$-dominating set, so both classes have size $`n/2+o(n)`$.
 
-Almost every free vertex has at most one support, hence at least four cross-neighbors. Indeed, reverse a vertex with two supports. It now has two cross-neighbors, other free vertices lose at most one, and fixed vertices rely on each other.
+Almost every free vertex has at most one support, hence at least four cross-neighbors. Indeed, reverse a vertex with at least two supports. It now has at least two cross-neighbors, other free vertices lose at most one, and fixed vertices rely on each other.
 
-Almost every free vertex has at most two supported free cross-neighbors. Among three, two would be nonadjacent. Reverse both and the center. Each end sees the center and its old support across the cut. The center sees both ends, and other free vertices lose at most two cross-neighbors.
+Almost every free vertex has at most two supported free cross-neighbors. Among three such neighbors, two would be nonadjacent, since each has at most one support. Reverse both and the center. Each end sees the center and its old support across the cut. The center sees both ends, and other free vertices lose at most two cross-neighbors.
 
-For either move, avoid the radius-two neighborhood of the exceptions. If a positive fraction of centers worked, at least half would enlarge the same class. Choose a maximal set of these centers at mutual distance at least five. Their radius-four balls cover all candidates of that kind. Thus linearly many simultaneous moves would enlarge the same class by one each, contradicting balance.
+For either move, avoid the radius-two neighborhood of all exceptions, including those to the first support bound when using the second move. If a positive fraction of centers worked, at least half would enlarge the same class. Choose a maximal set of these centers at mutual distance at least five. Their radius-four balls cover all candidates of that kind. Thus linearly many simultaneous moves would enlarge the same class by one each, contradicting balance.
 
 ## How many edges cross the cut?
 

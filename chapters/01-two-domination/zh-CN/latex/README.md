@@ -14,4 +14,4 @@ xelatex five-neighbors-and-a-die-zh.tex
 xelatex two-edges-zh.tex
 ```
 
-中文排版优先使用华文宋体、华文中宋、华文楷体和黑体。未安装华文宋体时，使用 TeX Live 中的 Fandol 字体。
+中文排版优先使用完整的华文宋体、华文中宋、华文楷体和黑体组合，其次使用 TeX Live 的 Fandol 字体，再次使用 Noto Serif/Sans CJK SC 字体。请确保至少安装其中一组字体及 XeLaTeX、fontspec、amsmath、amssymb、graphicx、geometry、xcolor 和 hyperref。

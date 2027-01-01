@@ -51,16 +51,29 @@
 \hyphenpenalty=1800
 \hfuzz=.25pt
 \pdfstringdefDisableCommands{\def\authorname{Mark Claf}}
-% Windows 上优先使用华文宋体，其他系统可使用 TeX Live 的 Fandol 字体。
-\IfFontExistsTF{STSong}{
-  \setmainfont{STSong}[BoldFont=STZhongsong,ItalicFont=STKaiti]
-  \newfontfamily\labelstyle{SimHei}
-  \newfontfamily\displaystylezh{STZhongsong}
-}{
-  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
-  \newfontfamily\labelstyle{FandolHei-Regular.otf}
-  \newfontfamily\displaystylezh{FandolSong-Bold.otf}
+% Windows 上优先使用华文宋体，否则使用 Fandol 或 Noto CJK 字体。
+\newcommand{\portablezhfonts}{
+  \IfFontExistsTF{FandolSong-Regular.otf}{
+    \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+    \newfontfamily\labelstyle{FandolHei-Regular.otf}
+    \newfontfamily\displaystylezh{FandolSong-Bold.otf}
+  }{
+    \setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.15}]
+    \newfontfamily\labelstyle{Noto Sans CJK SC}
+    \newfontfamily\displaystylezh{Noto Serif CJK SC Bold}
+  }
 }
+\IfFontExistsTF{STSong}{
+  \IfFontExistsTF{STZhongsong}{
+    \IfFontExistsTF{STKaiti}{
+      \IfFontExistsTF{SimHei}{
+        \setmainfont{STSong}[BoldFont=STZhongsong,ItalicFont=STKaiti]
+        \newfontfamily\labelstyle{SimHei}
+        \newfontfamily\displaystylezh{STZhongsong}
+      }{\portablezhfonts}
+    }{\portablezhfonts}
+  }{\portablezhfonts}
+}{\portablezhfonts}
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip=0pt plus .1em minus .025em
 \newcommand{\prelabel}{{\labelstyle 预印本}}
@@ -113,7 +126,7 @@
 \]
 \noindent\lab{证明}取最大割 $(A,B)$，称对侧的邻点为跨邻。每点至少有一半邻点在对侧，否则把它移到对侧就能增大割。故每点至少有三个跨邻，整取任一侧都是二控制集。
 
-先选入 $A$。若在 $B$ 中随机添一些点，$A$ 中见到两个新邻点的点就都可以删去。问题在于，同一枚骰子可能让一个点的几个邻点同时被删。我们先看这种重合能有多少。
+先选入 $A$。若在 $B$ 中随机添一些点，可删去 $A$ 中见到两个新邻点的点，再补入 $B$ 中失去二控制的点。问题在于，同一枚骰子可能让一个点的几个邻点同时被删。我们先看这种重合能有多少。
 
 \topic{若两侧都已接近最小}
 反设有一列图使 $\twos(G)/n\to 1/2$。记 $m=|E(G)|$，在这样的图列中选取 $m/n$ 的极限最小者。每点任选五条关联边，只保留这些边的并，就有 $m\le5n$，而 $\twos$ 不减。因此可先取收敛子列，再用对角选取达到下确界。取不交副本可令 $n\to\infty$。

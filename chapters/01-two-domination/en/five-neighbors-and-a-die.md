@@ -19,7 +19,7 @@ In a finite simple undirected graph $`G`$, a set *$`2`$-dominates* if each verte
 
 **Proof.** Take a maximum cut $`(A,B)`$. Call a neighbor across the cut a *cross-neighbor*. At least half the neighbors of every vertex lie across the cut, for otherwise moving it would increase the cut. Thus every vertex has at least three cross-neighbors, and either side $`2`$-dominates $`G`$.
 
-Start with all of $`A`$. If we add random vertices of $`B`$, we can delete every vertex of $`A`$ that sees two new neighbors. The danger is that a single roll might cost a vertex several of its neighbors at once. How much overlap can there be?
+Start with all of $`A`$. If we add random vertices of $`B`$, we may delete vertices of $`A`$ that see two new neighbors, then repair any loss of domination on $`B`$. The danger is that a single roll might cost a vertex several of its neighbors at once. How much overlap can there be?
 
 ## When both sides are nearly optimal
 
@@ -79,7 +79,7 @@ Why six faces? In five rolls there are $`5^5`$ ways to miss every time and $`5\c
 
 ```math
 q=1-2\left(\frac{5}{6}\right)^5=\frac{763}{3888},
-\qquad \frac{29}{150}<q<\frac{1}{5} .
+\qquad \frac{29}{150}\lt q\lt\frac{1}{5} .
 ```
 
 **Deletions.** In the graph induced by the starting side, give each isolated vertex five designated cross-neighbors. Delete it if at least two are hit. This has probability $`q`$.
@@ -106,15 +106,16 @@ Either way we overlook at most one deletion. At least $`s-2`$ of the at most $`s
 **The saving.** Repeat with the sides interchanged. Each vertex has one chance to be deleted and one to be added. Counting both hits and repairs, we obtain from $`q<1/5`$
 
 ```math
-\begin{aligned}
-\text{without a partner}\qquad &\Pr(\text{added})<\frac{1}{6}+\frac{5}{6}\cdot\frac{4}{5^3}=\frac{29}{150}<q,\\
-\text{with a partner}\qquad &\Pr(\text{added})<\frac{1}{6}+\frac{5}{6}\cdot\frac{3}{5^2}=\frac{4}{15}<\frac{1+q}{4}.
-\end{aligned}
+\text{without a partner}\qquad \Pr(\text{added})\lt \frac{1}{6}+\frac{5}{6}\cdot\frac{4}{5^3}=\frac{29}{150}\lt q,
+```
+
+```math
+\text{with a partner}\qquad \Pr(\text{added})\lt \frac{1}{6}+\frac{5}{6}\cdot\frac{3}{5^2}=\frac{4}{15}\lt \frac{1+q}{4}.
 ```
 
 Any vertex with two same-side neighbors is exceptional. Thus same-side components meeting exceptions cover only those vertices and some of their neighbors. The remaining isolated vertices and edges save at least a fixed $`a>0`$ per vertex on average. The expected total size is at most $`n-an+o(n)`$, contradicting the lower bound $`2\gamma_2(G)=n-o(n)`$. ◻
 
-**Why five is sharp.** Join two copies of $`K_4`$ by a perfect matching. Two vertices per copy suffice. Any three that work must split $`1+2`$. The three unselected vertices in the first copy would all need their matches, but only two of those can be selected.
+**Why five is sharp.** Join two copies of $`K_4`$ by a perfect matching. Two vertices per copy suffice. Neither copy can be empty of selected vertices. Any three that work must split $`1+2`$. The three unselected vertices in the first copy would all need their matches, but only two of those can be selected.
 
 ---
 
